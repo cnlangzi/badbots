@@ -288,18 +288,18 @@ pub struct Config {
     pub user_agent: UserAgentConfig,
     /// The PEM of an additional root certificate the client trusts.
     ///
-    /// The client trusts the certificates of the trust store of the operating
-    /// system, and the certificate is trusted in addition to them, so a
-    /// publisher whose certificate is signed by a private authority stays
-    /// reachable.
+    /// The client trusts the roots of the trust store of the operating system,
+    /// and the certificate is trusted in addition to them, so a publisher whose
+    /// certificate is signed by a private authority stays reachable.
     #[serde(default)]
     pub client_ca_pem: Option<String>,
     /// The URL of the proxy the client reaches the upstream through.
     ///
-    /// The proxy of the environment is used when no proxy is named; a named
-    /// proxy replaces the proxy of the environment. A proxy takes the place of
-    /// the upstream on the path, so the repetition of a refused document over
-    /// the other address family reaches the proxy instead of the publisher.
+    /// The proxy of the environment is used when no proxy is named; on macOS and
+    /// Windows the proxy settings of the system are its fallback. A named proxy
+    /// replaces the proxy of the environment. A proxy takes the place of the
+    /// upstream on the path, so the repetition of a refused document over the
+    /// other address family reaches the proxy instead of the publisher.
     #[serde(default)]
     pub proxy: Option<String>,
 }

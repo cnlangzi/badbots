@@ -66,6 +66,9 @@ call that is free and may be made on every request is `assess_user_agent`.
 cargo add badbots --features full
 ```
 
+The cryptography of rustls comes from aws-lc-rs, which the build compiles from
+source, so the build of the host application needs a C toolchain and CMake.
+
 ```rust
 use badbots::{BadBots, Config};
 
@@ -323,11 +326,12 @@ the configuration:
 
 | Setting | Meaning | Default |
 |---|---|---|
-| `client_ca_pem` | The PEM of an additional root certificate the client trusts, in addition to the certificates of the trust store of the operating system. | none |
+| `client_ca_pem` | The PEM of an additional root certificate the client trusts. | none |
 | `proxy` | The URL of the proxy the client reaches the upstream through. A named proxy replaces the proxy of the environment. | the proxy of the environment |
 
 The clients verify the certificate of an upstream against the trust store of the
-operating system, so a deployment needs a readable bundle of root certificates.
+operating system, so a deployment needs the root certificates of the publishers
+it reaches to be in that store.
 
 An answer that is not the document of the publisher — the status of an
 intermediary instead of the 200 of the publisher, or a body of another type —
