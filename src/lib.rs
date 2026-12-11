@@ -102,8 +102,12 @@
 //!
 //! | Setting | Meaning | Default |
 //! |---|---|---|
-//! | `client_ca_pem` | The PEM of an additional root certificate the client trusts. | none |
-//! | `proxy` | The URL of the proxy the client reaches the upstream through. | the proxy of the environment |
+//! | `client_ca_pem` | The PEM of an additional root certificate the client trusts, in addition to the certificates of the trust store of the operating system. | none |
+//! | `proxy` | The URL of the proxy the client reaches the upstream through. A named proxy replaces the proxy of the environment. | the proxy of the environment |
+//!
+//! The clients verify the certificate of an upstream against the trust store of
+//! the operating system, so a deployment needs a readable bundle of root
+//! certificates.
 //!
 //! An answer that is not the document of the publisher is recovered by the
 //! library: the request is repeated once over the other address family, and

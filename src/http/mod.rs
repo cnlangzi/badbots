@@ -75,14 +75,17 @@ impl ClientSet {
 
 /// Builds the clients the library reaches the upstream with.
 ///
-/// The clients use rustls, so the library builds without a system TLS stack.
-/// The two clients that are bound to a family are the ordinary client with the
-/// local address of that family, which keeps them from reaching the other one.
+/// The clients verify the certificate of an upstream against the trust store of
+/// the operating system, so a deployment needs a readable bundle of root
+/// certificates. The two clients that are bound to a family are the ordinary
+/// client with the local address of that family, which keeps them from
+/// reaching the other one.
 ///
-/// A root certificate is trusted in addition to the roots the client trusts by
-/// default. A proxy replaces the proxy of the environment when one is named;
-/// a proxy takes the place of the upstream on the path, so a client that is
-/// bound to a family is bound to the family of the proxy.
+/// A root certificate is trusted in addition to the certificates of the trust
+/// store of the operating system. A proxy replaces the proxy of the
+/// environment when one is named; a proxy takes the place of the upstream on
+/// the path, so a client that is bound to a family is bound to the family of
+/// the proxy.
 pub fn build_clients(
     timeout: Duration,
     root_certificate: Option<&str>,

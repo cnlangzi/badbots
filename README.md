@@ -323,8 +323,11 @@ the configuration:
 
 | Setting | Meaning | Default |
 |---|---|---|
-| `client_ca_pem` | The PEM of an additional root certificate the client trusts, in addition to the roots the client trusts by default. | none |
-| `proxy` | The URL of the proxy the client reaches the upstream through. | the proxy of the environment |
+| `client_ca_pem` | The PEM of an additional root certificate the client trusts, in addition to the certificates of the trust store of the operating system. | none |
+| `proxy` | The URL of the proxy the client reaches the upstream through. A named proxy replaces the proxy of the environment. | the proxy of the environment |
+
+The clients verify the certificate of an upstream against the trust store of the
+operating system, so a deployment needs a readable bundle of root certificates.
 
 An answer that is not the document of the publisher — the status of an
 intermediary instead of the 200 of the publisher, or a body of another type —
